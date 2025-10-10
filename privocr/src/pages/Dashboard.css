@@ -1,0 +1,329 @@
+.dashboard-page {
+  background: var(--off-white);
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  padding: var(--spacing-xl) 0;
+  text-align: center;
+}
+
+.dashboard-header h1 {
+  font-size: 2.5rem;
+  color: var(--ocean-deep);
+  margin-bottom: var(--spacing-sm);
+}
+
+.dashboard-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-medium);
+}
+
+/* Summary Cards */
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+}
+
+.summary-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-md);
+}
+
+.summary-content h3 {
+  font-size: 0.9rem;
+  color: var(--text-medium);
+  margin-bottom: var(--spacing-xs);
+  font-weight: 500;
+}
+
+.summary-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--ocean-deep);
+  line-height: 1;
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  color: var(--text-medium);
+  margin-top: var(--spacing-xs);
+}
+
+/* Dashboard Sections */
+.dashboard-section {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.dashboard-section h2 {
+  font-size: 1.8rem;
+  color: var(--ocean-deep);
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 3px solid var(--teal-primary);
+}
+
+/* Fishing Limits */
+.limits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.limit-card {
+  padding: var(--spacing-md);
+  border-left: 4px solid transparent;
+  transition: all var(--transition-normal);
+}
+
+.limit-card.status-good {
+  border-left-color: var(--success);
+}
+
+.limit-card.status-warning {
+  border-left-color: var(--warning);
+}
+
+.limit-card.status-danger {
+  border-left-color: var(--danger);
+}
+
+.limit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.limit-header h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-badge.good {
+  background: var(--success);
+  color: var(--white);
+}
+
+.status-badge.warning {
+  background: var(--warning);
+  color: var(--text-dark);
+}
+
+.status-badge.danger {
+  background: var(--danger);
+  color: var(--white);
+}
+
+.limit-progress {
+  background: var(--gray-light);
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: var(--spacing-sm);
+}
+
+.limit-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ocean-medium) 0%, var(--teal-primary) 100%);
+  border-radius: 6px;
+  transition: width var(--transition-slow);
+}
+
+.limit-card.status-danger .limit-progress-bar {
+  background: linear-gradient(90deg, var(--danger) 0%, #ff6b9d 100%);
+}
+
+.limit-card.status-warning .limit-progress-bar {
+  background: linear-gradient(90deg, var(--warning) 0%, #ffde8a 100%);
+}
+
+.limit-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.limit-current {
+  color: var(--ocean-deep);
+  font-weight: 600;
+}
+
+.limit-total {
+  color: var(--text-medium);
+}
+
+/* Ecosystem Data */
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.ecosystem-card {
+  text-align: center;
+  padding: var(--spacing-lg);
+}
+
+.ecosystem-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.ecosystem-value {
+  display: flex;
+  justify-content: center;
+  margin: var(--spacing-md) 0;
+}
+
+.circular-progress {
+  position: relative;
+}
+
+/* Marine Health Table */
+.health-table {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.health-table-header {
+  display: grid;
+  grid-template-columns: 2fr 3fr 1.5fr;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--ocean-deep);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.health-table-row {
+  display: grid;
+  grid-template-columns: 2fr 3fr 1.5fr;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--gray-light);
+  align-items: center;
+  transition: background var(--transition-fast);
+}
+
+.health-table-row:hover {
+  background: var(--teal-pale);
+}
+
+.health-table-row:last-child {
+  border-bottom: none;
+}
+
+.zone-name {
+  font-weight: 600;
+  color: var(--ocean-deep);
+}
+
+.health-score {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.health-bar-container {
+  flex: 1;
+  height: 10px;
+  background: var(--gray-light);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.health-bar {
+  height: 100%;
+  border-radius: 5px;
+  transition: width var(--transition-slow);
+}
+
+.health-value {
+  font-weight: 600;
+  color: var(--ocean-deep);
+  min-width: 50px;
+}
+
+.trend {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.trend-up {
+  color: var(--success);
+}
+
+.trend-down {
+  color: var(--danger);
+}
+
+.trend-stable {
+  color: var(--text-medium);
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .limits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ecosystem-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .health-table-header,
+  .health-table-row {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xs);
+  }
+
+  .health-score {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .health-value {
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .ecosystem-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-header h1 {
+    font-size: 2rem;
+  }
+}

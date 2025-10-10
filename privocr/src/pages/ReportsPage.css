@@ -1,0 +1,236 @@
+.reports-page {
+  background: var(--off-white);
+  min-height: 100vh;
+}
+
+.reports-header {
+  padding: var(--spacing-xl) 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.reports-header h1 {
+  font-size: 2.5rem;
+  color: var(--ocean-deep);
+  margin-bottom: var(--spacing-xs);
+}
+
+.reports-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-medium);
+  margin-bottom: 0;
+}
+
+.period-selector {
+  display: flex;
+  gap: var(--spacing-xs);
+  background: var(--white);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.period-selector button {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: transparent;
+  color: var(--text-medium);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.period-selector button:hover {
+  background: var(--gray-light);
+  color: var(--ocean-deep);
+}
+
+.period-selector button.active {
+  background: linear-gradient(135deg, var(--ocean-medium) 0%, var(--teal-primary) 100%);
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+}
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-md);
+}
+
+.stat-content h3 {
+  font-size: 0.85rem;
+  color: var(--text-medium);
+  margin-bottom: var(--spacing-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ocean-deep);
+  line-height: 1;
+  margin-bottom: var(--spacing-xs);
+}
+
+.stat-value span {
+  font-size: 1rem;
+  color: var(--text-medium);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.stat-change {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.stat-change.positive {
+  color: var(--success);
+}
+
+.stat-change.negative {
+  color: var(--danger);
+}
+
+/* Chart Sections */
+.chart-section {
+  margin-bottom: var(--spacing-xl);
+}
+
+.chart-section .card {
+  padding: var(--spacing-lg);
+}
+
+.chart-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.chart-header h2 {
+  font-size: 1.5rem;
+  color: var(--ocean-deep);
+  margin-bottom: var(--spacing-xs);
+}
+
+.chart-header p {
+  color: var(--text-medium);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+.chart-container {
+  width: 100%;
+  margin-top: var(--spacing-md);
+}
+
+.pie-chart-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Charts Row */
+.charts-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Recharts Custom Styles */
+.recharts-wrapper {
+  font-family: inherit;
+}
+
+.recharts-cartesian-axis-tick {
+  font-size: 0.875rem;
+}
+
+.recharts-legend-wrapper {
+  margin-top: var(--spacing-md);
+}
+
+.recharts-default-legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-lg);
+}
+
+.recharts-legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .charts-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .reports-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .reports-header h1 {
+    font-size: 2rem;
+  }
+
+  .period-selector {
+    width: 100%;
+  }
+
+  .period-selector button {
+    flex: 1;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-container {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .stat-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .chart-section .card {
+    padding: var(--spacing-md);
+  }
+
+  .chart-header h2 {
+    font-size: 1.3rem;
+  }
+}
